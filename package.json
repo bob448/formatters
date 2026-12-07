@@ -1,0 +1,25 @@
+{
+    "name": "formatters",
+    "version": "1.0.0",
+    "main": "./dist/js/index.js",
+    "types": "./dist/js/index.d.ts",
+    "license": "MIT",
+    "type": "module",
+    "devDependencies": {
+        "@types/node": "26.6.11",
+        "rimraf": "6.1.4",
+        "typescript": "7.0.2"
+    },
+    "scripts": {
+        "build": "pnpm tsc -b",
+        "start": "pnpm build && node .",
+        "dev:start": "node --watch .",
+        "clean": "pnpx rimraf -i ./dist/js/ && pnpx rimraf -i ./dist/binary",
+        "dev:build": "pnpm tsc --watch",
+        "test": "pnpm build && node ./dist/js/tests/run.js"
+    },
+    "exports": {
+        ".": "./dist/js/index.js",
+        "./formatters": "./dist/js/formatters/index.js"
+    }
+}
