@@ -21,10 +21,15 @@ export class LuaFormatter implements Formatter {
     string(value: unknown): string {
         return `"${value}"`;
     }
-    object<Obj extends object>(obj: Obj): string {
+    object(obj: any): string {
+        if (typeof obj != "object")
+            throw new Error("typeof `obj` is not `object`");
+
         let buf: string[] = [];
 
-        for (const key in obj) {
+        let key: keyof typeof obj;
+
+        for (key in obj) {
             const value = obj[key];
 
             buf.push(`[${this.string(key)}] = ${this.unknown(value)}`);
@@ -43,10 +48,13 @@ export class LuaFormatter implements Formatter {
             case "number":
             case "boolean":
                 output = this.any(value);
+                break;
             case "object":
-                output = this.object(value as object);
+                output = this.object(value);
+                break;
             case "string":
                 output = this.string(value);
+                break;
             default:
                 output = "";
         }
