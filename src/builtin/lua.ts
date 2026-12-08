@@ -44,7 +44,6 @@ export class LuaFormatter implements Formatter {
         let output: string;
 
         switch (typeof value) {
-            case "bigint":
             case "number":
             case "boolean":
                 output = this.any(value);
@@ -53,6 +52,7 @@ export class LuaFormatter implements Formatter {
                 output = this.object(value);
                 break;
             case "string":
+            case "bigint":
                 output = this.string(value);
                 break;
             default:
