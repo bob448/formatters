@@ -32,7 +32,7 @@ export class LuaFormatter implements Formatter {
         for (key in obj) {
             const value = obj[key];
 
-            buf.push(`[${this.any(key)}] = ${this.unknown(value)}`);
+            buf.push(`[${this.unknown(key)}] = ${this.unknown(value)}`);
         }
 
         return `{${buf.join(", ")}}`;
@@ -48,12 +48,12 @@ export class LuaFormatter implements Formatter {
             case "boolean":
                 output = this.any(value);
                 break;
-            case "object":
-                output = this.object(value);
-                break;
             case "string":
             case "bigint":
                 output = this.string(value);
+                break;
+            case "object":
+                output = this.object(value);
                 break;
             default:
                 output = "";
