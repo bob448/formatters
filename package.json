@@ -23,10 +23,10 @@
             "types": "./dist/js/index.d.ts",
             "default": "./dist/js/index.js"
         },
-        "./formatters": {
-            "default": "./dist/js/formatters/index.js",
+        "./builtin": {
+            "default": "./dist/js/builtin/index.js",
             "types": [
-                "./dist/js/formatters/index.d.ts"
+                "./dist/js/builtin/index.d.ts"
             ]
         }
     }
