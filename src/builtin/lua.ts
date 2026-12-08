@@ -64,4 +64,6 @@ export class LuaFormatter implements Formatter {
     readonly outer = undefined;
     readonly prefix = "local transformed = ";
     readonly suffix = ";";
+
+    constructor() {}
 }
