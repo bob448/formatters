@@ -15,7 +15,8 @@
         "dev:start": "node --watch .",
         "clean": "pnpx rimraf -i ./dist/js/ && pnpx rimraf -i ./dist/binary",
         "dev:build": "pnpm tsc --watch",
-        "test": "pnpm build && node ./dist/js/tests/run.js"
+        "test": "pnpm build && node ./dist/js/tests/run.js",
+        "prepare": "pnpm build"
     },
     "exports": {
         ".": {
