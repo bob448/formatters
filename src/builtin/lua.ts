@@ -9,7 +9,7 @@ export class LuaFormatter implements Formatter {
     array(arr: unknown[], indent: number = 0): string {
         let buf: string[] = [];
 
-        for (const item in arr) {
+        for (const item of arr) {
             buf.push(this.unknown(item));
         }
 
