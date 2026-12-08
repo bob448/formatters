@@ -32,7 +32,7 @@ export class LuaFormatter implements Formatter {
         for (key in obj) {
             const value = obj[key];
 
-            buf.push(`[${this.string(key)}] = ${this.unknown(value)}`);
+            buf.push(`[${this.any(key)}] = ${this.unknown(value)}`);
         }
 
         return `{${buf.join(", ")}}`;
