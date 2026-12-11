@@ -27,6 +27,9 @@ export function registerTests(context: TestContext) {
             context.assert.doesNotThrow(() =>
                 format(testObj, new LuaFormatter()),
             );
+            context.log(
+                `lua formatted: ${format(testObj, new LuaFormatter())}`,
+            );
         });
     });
 }

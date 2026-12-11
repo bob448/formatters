@@ -6,7 +6,7 @@ import { type Formatter } from "../types/formatter.js";
  * Does not support types like `function` or `symbol`.
  */
 export class LuaFormatter implements Formatter {
-    array(arr: unknown[], indent: number = 0): string {
+    array(arr: unknown[]): string {
         let buf: string[] = [];
 
         for (const item of arr) {
