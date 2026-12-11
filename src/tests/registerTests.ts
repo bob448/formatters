@@ -24,12 +24,10 @@ export function registerTests(context: TestContext) {
         };
 
         context.test("lua formatter", (context) => {
-            context.assert.doesNotThrow(() =>
-                format(testObj, new LuaFormatter()),
-            );
-            context.log(
-                `lua formatted: ${format(testObj, new LuaFormatter())}`,
-            );
+            const formatLua = () => format(testObj, new LuaFormatter());
+
+            context.assert.doesNotThrow(() => formatLua);
+            context.log(`lua formatted: ${formatLua()}`);
         });
     });
 }
