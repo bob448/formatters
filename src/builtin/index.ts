@@ -1,1 +1,1 @@
-export { LuaFormatter } from "./lua.js";
+export * from "./lua.js";

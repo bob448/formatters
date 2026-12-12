@@ -26,7 +26,7 @@ export function registerTests(context: TestContext) {
         context.test("lua formatter", (context) => {
             const formatLua = () => format(testObj, new LuaFormatter());
 
-            context.assert.doesNotThrow(() => formatLua);
+            context.assert.doesNotThrow(formatLua);
             context.log(`lua formatted: ${formatLua()}`);
         });
     });
