@@ -16,7 +16,7 @@ export class LuaFormatter implements Formatter {
         return `{${buf.join(", ")}}`;
     }
     any(value: any): string {
-        return new String(value).toString();
+        return String(value);
     }
     string(value: unknown): string {
         return `"${value}"`;
