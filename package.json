@@ -16,7 +16,7 @@
         "clean": "rimraf -i ./dist",
         "dev:build": "tsc --watch",
         "test": "pnpm build && node ./dist/js/tests/run.js",
-        "prepare": "pnpm build"
+        "prepack": "pnpm build"
     },
     "exports": {
         ".": {
